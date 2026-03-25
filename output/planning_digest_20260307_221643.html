@@ -1,0 +1,2566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Galway City Council – Planning Digest</title>
+<style>
+  /* ── Reset & Base ── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f0f4f8;
+    color: #1a202c;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  /* ── Wrapper ── */
+  .wrapper { max-width: 1100px; margin: 0 auto; padding: 24px 16px; }
+
+  /* ── Header ── */
+  .header {
+    background: linear-gradient(135deg, #1F4E79 0%, #2E86AB 100%);
+    color: #fff;
+    padding: 32px 40px;
+    border-radius: 12px 12px 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .header h1 { font-size: 22px; font-weight: 700; letter-spacing: 0.3px; }
+  .header .sub { font-size: 13px; opacity: 0.8; margin-top: 4px; }
+  .header .badge {
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 20px;
+    padding: 6px 16px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  /* ── Main card ── */
+  .card {
+    background: #fff;
+    border-radius: 0 0 12px 12px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    padding: 32px 40px;
+    margin-bottom: 28px;
+  }
+
+  /* ── Section headings ── */
+  .section-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1F4E79;
+    border-bottom: 2px solid #2E86AB;
+    padding-bottom: 6px;
+    margin: 32px 0 16px;
+  }
+  .section-title:first-of-type { margin-top: 0; }
+
+  /* ── Stat cards ── */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 16px;
+    margin-bottom: 8px;
+  }
+  .stat-card {
+    border-radius: 10px;
+    padding: 18px 16px;
+    text-align: center;
+    border: 1px solid #e2e8f0;
+  }
+  .stat-card .num  { font-size: 32px; font-weight: 800; }
+  .stat-card .lbl  { font-size: 11px; text-transform: uppercase;
+                     letter-spacing: 0.6px; margin-top: 4px; opacity: 0.75; }
+  .stat-received   { background: #EBF8FF; color: #2B6CB0; }
+  .stat-granted    { background: #F0FFF4; color: #276749; }
+  .stat-refused    { background: #FFF5F5; color: #C53030; }
+  .stat-invalid    { background: #FFFFF0; color: #744210; }
+  .stat-rate       { background: #FAF5FF; color: #553C9A; }
+  .stat-eis        { background: #FFF2CC; color: #7B4A00; }
+  .stat-prot       { background: #FEE9E9; color: #9B1C1C; }
+
+  /* ── Tables ── */
+  .tbl-wrap { overflow-x: auto; margin-bottom: 8px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  thead th {
+    background: #1F4E79;
+    color: #fff;
+    padding: 10px 12px;
+    text-align: left;
+    white-space: nowrap;
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.3px;
+  }
+  tbody tr:nth-child(even) { background: #EAF2FF; }
+  tbody tr:hover { background: #DBEAFE; }
+  td {
+    padding: 8px 12px;
+    vertical-align: top;
+    border-bottom: 1px solid #e2e8f0;
+    max-width: 420px;
+    word-break: break-word;
+  }
+  .no-data { color: #a0aec0; font-style: italic; padding: 12px 0; }
+
+  /* ── Highlight flags ── */
+  .flag {
+    display: inline-block;
+    border-radius: 12px;
+    padding: 2px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    margin: 2px 2px 2px 0;
+    white-space: nowrap;
+  }
+  .flag-eis   { background: #FFF2CC; color: #7B4A00; border: 1px solid #F6C90E; }
+  .flag-prot  { background: #FEE9E9; color: #9B1C1C; border: 1px solid #FC8181; }
+  .flag-large { background: #E9D8FD; color: #553C9A; border: 1px solid #B794F4; }
+  .flag-ref   { background: #FFF5F5; color: #C53030; border: 1px solid #FC8181; }
+
+  /* ── Week accordion headings ── */
+  .week-header {
+    background: #2E86AB;
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 8px;
+    margin: 24px 0 12px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  /* ── Summary overview table ── */
+  .summary-tbl th { background: #1F4E79; }
+
+  /* ── Footer ── */
+  .footer {
+    text-align: center;
+    font-size: 11px;
+    color: #718096;
+    padding: 16px 0 8px;
+  }
+  .footer a { color: #2E86AB; text-decoration: none; }
+
+  /* ── TOC nav ── */
+  .toc {
+    background: #F7FAFC;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    font-size: 13px;
+  }
+  .toc h3 { font-size: 13px; color: #1F4E79; margin-bottom: 8px; }
+  .toc a  { color: #2E86AB; text-decoration: none; margin-right: 16px; }
+  .toc a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- ══ HEADER ══════════════════════════════════════════════════════════════ -->
+  <div class="header">
+    <div>
+      <h1>Galway City Council – Planning Digest</h1>
+      <div class="sub">Covering 17 week(s) of planning activity</div>
+    </div>
+    <div class="badge">Generated 07 Mar 2026 22:16</div>
+  </div>
+
+  <div class="card">
+
+    <!-- ══ TABLE OF CONTENTS ═══════════════════════════════════════════════ -->
+    <div class="toc">
+      <h3>Jump to section</h3>
+      <a href="#overview">Overall Summary</a>
+      <a href="#highlights">Highlights</a>
+      
+      <a href="#week-1">03 Nov 2025 to 07 Nov 2025</a>
+      
+      <a href="#week-2">10 Nov 2025 to 14 Nov 2025</a>
+      
+      <a href="#week-3">17 Nov 2025 to 21 Nov 2025</a>
+      
+      <a href="#week-4">24 Nov 2025 to 28 Nov 2025</a>
+      
+      <a href="#week-5">01 Dec 2025 to 05 Dec 2025</a>
+      
+      <a href="#week-6">08 Dec 2025 to 12 Dec 2025</a>
+      
+      <a href="#week-7">15 Dec 2025 to 19 Dec 2025</a>
+      
+      <a href="#week-8">22 Dec 2025 to 26 Dec 2025</a>
+      
+      <a href="#week-9">29 Dec 2025 to 02 Jan 2026</a>
+      
+      <a href="#week-10">05 Jan 2026 to 09 Jan 2026</a>
+      
+      <a href="#week-11">12 Jan 2026 to 16 Jan 2026</a>
+      
+      <a href="#week-12">19 Jan 2026 to 23 Jan 2026</a>
+      
+      <a href="#week-13">26 Jan 2026 to 30 Jan 2026</a>
+      
+      <a href="#week-14">02 Feb 2026 to 06 Feb 2026</a>
+      
+      <a href="#week-15">09 Feb 2026 to 13 Feb 2026</a>
+      
+      <a href="#week-16">16 Feb 2026 to 20 Feb 2026</a>
+      
+      <a href="#week-17">23 Feb 2026 to 27 Feb 2026</a>
+      
+    </div>
+
+    <!-- ══ OVERALL SUMMARY TABLE ════════════════════════════════════════════ -->
+    <div id="overview">
+      <div class="section-title">Overall Summary – All Weeks</div>
+      <div class="tbl-wrap">
+        <table class="summary-tbl">
+          <thead>
+            <tr>
+              <th>Week</th>
+              <th>Received</th>
+              <th>Granted</th>
+              <th>Refused</th>
+              <th>Invalid</th>
+              <th>First Validated</th>
+              <th>Further Info Recd</th>
+              <th>Further Info Reqd</th>
+              <th>EIS Required</th>
+              <th>Protected Structures</th>
+              <th>Approval Rate</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+            <tr>
+              <td><strong>03 Nov 2025 to 07 Nov 2025</strong></td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td><strong>0.0%</strong></td>
+            </tr>
+            
+            <tr>
+              <td><strong>10 Nov 2025 to 14 Nov 2025</strong></td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td><strong>0.0%</strong></td>
+            </tr>
+            
+            <tr>
+              <td><strong>17 Nov 2025 to 21 Nov 2025</strong></td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>1</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td><strong>0.0%</strong></td>
+            </tr>
+            
+            <tr>
+              <td><strong>24 Nov 2025 to 28 Nov 2025</strong></td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>4</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td><strong>0.0%</strong></td>
+            </tr>
+            
+            <tr>
+              <td><strong>01 Dec 2025 to 05 Dec 2025</strong></td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>2</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td><strong>0.0%</strong></td>
+            </tr>
+            
+            <tr>
+              <td><strong>08 Dec 2025 to 12 Dec 2025</strong></td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>2</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td><strong>0.0%</strong></td>
+            </tr>
+            
+            <tr>
+              <td><strong>15 Dec 2025 to 19 Dec 2025</strong></td>
+              <td>1</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>2</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td><strong>0.0%</strong></td>
+            </tr>
+            
+            <tr>
+              <td><strong>22 Dec 2025 to 26 Dec 2025</strong></td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>1</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td><strong>0.0%</strong></td>
+            </tr>
+            
+            <tr>
+              <td><strong>29 Dec 2025 to 02 Jan 2026</strong></td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td><strong>0.0%</strong></td>
+            </tr>
+            
+            <tr>
+              <td><strong>05 Jan 2026 to 09 Jan 2026</strong></td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>2</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td><strong>0.0%</strong></td>
+            </tr>
+            
+            <tr>
+              <td><strong>12 Jan 2026 to 16 Jan 2026</strong></td>
+              <td>1</td>
+              <td>0</td>
+              <td>0</td>
+              <td>1</td>
+              <td>0</td>
+              <td>3</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td><strong>0.0%</strong></td>
+            </tr>
+            
+            <tr>
+              <td><strong>19 Jan 2026 to 23 Jan 2026</strong></td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>2</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td><strong>0.0%</strong></td>
+            </tr>
+            
+            <tr>
+              <td><strong>26 Jan 2026 to 30 Jan 2026</strong></td>
+              <td>1</td>
+              <td>0</td>
+              <td>0</td>
+              <td>1</td>
+              <td>0</td>
+              <td>3</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td><strong>0.0%</strong></td>
+            </tr>
+            
+            <tr>
+              <td><strong>02 Feb 2026 to 06 Feb 2026</strong></td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>1</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td><strong>0.0%</strong></td>
+            </tr>
+            
+            <tr>
+              <td><strong>09 Feb 2026 to 13 Feb 2026</strong></td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>1</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td><strong>0.0%</strong></td>
+            </tr>
+            
+            <tr>
+              <td><strong>16 Feb 2026 to 20 Feb 2026</strong></td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>1</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td><strong>0.0%</strong></td>
+            </tr>
+            
+            <tr>
+              <td><strong>23 Feb 2026 to 27 Feb 2026</strong></td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>4</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td><strong>0.0%</strong></td>
+            </tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ══ HIGHLIGHTS ═══════════════════════════════════════════════════════ -->
+    <div id="highlights">
+      <div class="section-title">⚑ Notable Applications (Highlights)</div>
+      
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Week</th>
+              <th>File No.</th>
+              <th>Applicant</th>
+              <th>Type</th>
+              <th>Description &amp; Location</th>
+              <th>Flags</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+            <tr>
+              <td>26 Jan 2026 to 30 Jan 2026</td>
+              <td><strong>26/60017</strong></td>
+              <td>Emer Kelly</td>
+              <td>P</td>
+              <td>A new single family dwelling of 12.06m height. 7 seamount Threadneedle Road Salthill H91 AK85</td>
+              <td>
+                
+                  
+                    <span class="flag flag-large">Large Development</span>
+                  
+                
+              </td>
+            </tr>
+            
+          </tbody>
+        </table>
+      </div>
+      
+    </div>
+
+    <!-- ══ PER-WEEK DETAIL ═══════════════════════════════════════════════════ -->
+    
+    <div id="week-1">
+      <div class="week-header">📅 Week: 03 Nov 2025 to 07 Nov 2025</div>
+
+      <!-- Stat cards -->
+      <div class="stats-grid">
+        <div class="stat-card stat-received">
+          <div class="num">0</div>
+          <div class="lbl">Received</div>
+        </div>
+        <div class="stat-card stat-granted">
+          <div class="num">0</div>
+          <div class="lbl">Granted</div>
+        </div>
+        <div class="stat-card stat-refused">
+          <div class="num">0</div>
+          <div class="lbl">Refused</div>
+        </div>
+        <div class="stat-card stat-invalid">
+          <div class="num">0</div>
+          <div class="lbl">Invalid</div>
+        </div>
+        <div class="stat-card stat-rate">
+          <div class="num">0.0%</div>
+          <div class="lbl">Approval Rate</div>
+        </div>
+        <div class="stat-card stat-eis">
+          <div class="num">0</div>
+          <div class="lbl">EIS Required</div>
+        </div>
+        <div class="stat-card stat-prot">
+          <div class="num">0</div>
+          <div class="lbl">Protected Structures</div>
+        </div>
+      </div>
+
+      <!-- Received -->
+      
+
+      <!-- Granted -->
+      
+
+      <!-- Refused -->
+      
+
+      <!-- Further Information -->
+      
+
+      <!-- Special Licences -->
+      
+      <div class="section-title">Special Licences &amp; Notices</div>
+      
+        
+      
+        
+      
+        
+        <p style="font-weight:600; margin: 10px 0 4px;">Outdoor Furniture (1)</p>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr>
+              
+              <th>Received Date</th>
+              
+              <th>Date Received</th>
+              
+              <th>Ref No</th>
+              
+              <th>Applicant</th>
+              
+              <th>No Of Tables Chairs Barriers</th>
+              
+              <th>No Of Tables Chairs</th>
+              
+              <th>File Number</th>
+              
+              <th>Requested Period Of</th>
+              
+              <th>Application Status</th>
+              
+              <th>Application</th>
+              
+            </tr></thead>
+            <tbody>
+              
+              <tr>
+                
+                <td>05/11/2025</td>
+                
+                <td></td>
+                
+                <td></td>
+                
+                <td>Adam&#39;s Green Provisions,</td>
+                
+                <td>5 Tables, 13 Chairs</td>
+                
+                <td></td>
+                
+                <td>1 YEAR</td>
+                
+                <td></td>
+                
+                <td>PENDING</td>
+                
+                <td></td>
+                
+              </tr>
+              
+            </tbody>
+          </table>
+        </div>
+        
+      
+        
+      
+      
+
+    </div><!-- /week -->
+    
+    <div id="week-2">
+      <div class="week-header">📅 Week: 10 Nov 2025 to 14 Nov 2025</div>
+
+      <!-- Stat cards -->
+      <div class="stats-grid">
+        <div class="stat-card stat-received">
+          <div class="num">0</div>
+          <div class="lbl">Received</div>
+        </div>
+        <div class="stat-card stat-granted">
+          <div class="num">0</div>
+          <div class="lbl">Granted</div>
+        </div>
+        <div class="stat-card stat-refused">
+          <div class="num">0</div>
+          <div class="lbl">Refused</div>
+        </div>
+        <div class="stat-card stat-invalid">
+          <div class="num">0</div>
+          <div class="lbl">Invalid</div>
+        </div>
+        <div class="stat-card stat-rate">
+          <div class="num">0.0%</div>
+          <div class="lbl">Approval Rate</div>
+        </div>
+        <div class="stat-card stat-eis">
+          <div class="num">0</div>
+          <div class="lbl">EIS Required</div>
+        </div>
+        <div class="stat-card stat-prot">
+          <div class="num">0</div>
+          <div class="lbl">Protected Structures</div>
+        </div>
+      </div>
+
+      <!-- Received -->
+      
+
+      <!-- Granted -->
+      
+
+      <!-- Refused -->
+      
+
+      <!-- Further Information -->
+      
+
+      <!-- Special Licences -->
+      
+
+    </div><!-- /week -->
+    
+    <div id="week-3">
+      <div class="week-header">📅 Week: 17 Nov 2025 to 21 Nov 2025</div>
+
+      <!-- Stat cards -->
+      <div class="stats-grid">
+        <div class="stat-card stat-received">
+          <div class="num">0</div>
+          <div class="lbl">Received</div>
+        </div>
+        <div class="stat-card stat-granted">
+          <div class="num">0</div>
+          <div class="lbl">Granted</div>
+        </div>
+        <div class="stat-card stat-refused">
+          <div class="num">0</div>
+          <div class="lbl">Refused</div>
+        </div>
+        <div class="stat-card stat-invalid">
+          <div class="num">0</div>
+          <div class="lbl">Invalid</div>
+        </div>
+        <div class="stat-card stat-rate">
+          <div class="num">0.0%</div>
+          <div class="lbl">Approval Rate</div>
+        </div>
+        <div class="stat-card stat-eis">
+          <div class="num">0</div>
+          <div class="lbl">EIS Required</div>
+        </div>
+        <div class="stat-card stat-prot">
+          <div class="num">0</div>
+          <div class="lbl">Protected Structures</div>
+        </div>
+      </div>
+
+      <!-- Received -->
+      
+
+      <!-- Granted -->
+      
+
+      <!-- Refused -->
+      
+
+      <!-- Further Information -->
+      
+      <div class="section-title">Further Information</div>
+      
+      <p style="font-weight:600; margin-bottom:6px;">Received (1)</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>File No.</th><th>Applicant</th><th>Description</th><th>Date</th></tr></thead>
+          <tbody>
+            
+            <tr>
+              <td><strong>25/60203</strong></td>
+              <td>Gerry Kilcoyne</td>
+              <td></td>
+              <td></td>
+            </tr>
+            
+          </tbody>
+        </table>
+      </div>
+      
+      
+      
+
+      <!-- Special Licences -->
+      
+      <div class="section-title">Special Licences &amp; Notices</div>
+      
+        
+      
+        
+        <p style="font-weight:600; margin: 10px 0 4px;">Scaffolding Licences (1)</p>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr>
+              
+              <th>Received Date</th>
+              
+              <th>Date Received</th>
+              
+              <th>Ref No</th>
+              
+              <th>Applicant</th>
+              
+              <th>File Number</th>
+              
+              <th>Requested Period Of</th>
+              
+              <th>Application Status</th>
+              
+            </tr></thead>
+            <tbody>
+              
+              <tr>
+                
+                <td>21/11/2025</td>
+                
+                <td></td>
+                
+                <td></td>
+                
+                <td></td>
+                
+                <td>24/11//2025 to 23/12/2025</td>
+                
+                <td></td>
+                
+                <td></td>
+                
+              </tr>
+              
+            </tbody>
+          </table>
+        </div>
+        
+      
+        
+      
+        
+      
+      
+
+    </div><!-- /week -->
+    
+    <div id="week-4">
+      <div class="week-header">📅 Week: 24 Nov 2025 to 28 Nov 2025</div>
+
+      <!-- Stat cards -->
+      <div class="stats-grid">
+        <div class="stat-card stat-received">
+          <div class="num">0</div>
+          <div class="lbl">Received</div>
+        </div>
+        <div class="stat-card stat-granted">
+          <div class="num">0</div>
+          <div class="lbl">Granted</div>
+        </div>
+        <div class="stat-card stat-refused">
+          <div class="num">0</div>
+          <div class="lbl">Refused</div>
+        </div>
+        <div class="stat-card stat-invalid">
+          <div class="num">0</div>
+          <div class="lbl">Invalid</div>
+        </div>
+        <div class="stat-card stat-rate">
+          <div class="num">0.0%</div>
+          <div class="lbl">Approval Rate</div>
+        </div>
+        <div class="stat-card stat-eis">
+          <div class="num">0</div>
+          <div class="lbl">EIS Required</div>
+        </div>
+        <div class="stat-card stat-prot">
+          <div class="num">0</div>
+          <div class="lbl">Protected Structures</div>
+        </div>
+      </div>
+
+      <!-- Received -->
+      
+
+      <!-- Granted -->
+      
+
+      <!-- Refused -->
+      
+
+      <!-- Further Information -->
+      
+      <div class="section-title">Further Information</div>
+      
+      <p style="font-weight:600; margin-bottom:6px;">Received (4)</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>File No.</th><th>Applicant</th><th>Description</th><th>Date</th></tr></thead>
+          <tbody>
+            
+            <tr>
+              <td><strong>25/60107</strong></td>
+              <td>Roger Fahey</td>
+              <td></td>
+              <td></td>
+            </tr>
+            
+            <tr>
+              <td><strong>25/60269</strong></td>
+              <td>Clodagh &amp; Maeve Hackett</td>
+              <td></td>
+              <td></td>
+            </tr>
+            
+            <tr>
+              <td><strong>25/60188</strong></td>
+              <td>Mary &amp; Colm Rogan</td>
+              <td></td>
+              <td></td>
+            </tr>
+            
+            <tr>
+              <td><strong>25/60203</strong></td>
+              <td>Gerry Kilcoyne</td>
+              <td></td>
+              <td></td>
+            </tr>
+            
+          </tbody>
+        </table>
+      </div>
+      
+      
+      
+
+      <!-- Special Licences -->
+      
+      <div class="section-title">Special Licences &amp; Notices</div>
+      
+        
+      
+        
+        <p style="font-weight:600; margin: 10px 0 4px;">Scaffolding Licences (1)</p>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr>
+              
+              <th>Received Date</th>
+              
+              <th>Date Received</th>
+              
+              <th>Ref No</th>
+              
+              <th>Applicant</th>
+              
+              <th>File Number</th>
+              
+              <th>Requested Period Of</th>
+              
+              <th>Application Status</th>
+              
+            </tr></thead>
+            <tbody>
+              
+              <tr>
+                
+                <td>25/11/2025</td>
+                
+                <td></td>
+                
+                <td></td>
+                
+                <td></td>
+                
+                <td>02/12//2025 - 02/01/2026</td>
+                
+                <td></td>
+                
+                <td></td>
+                
+              </tr>
+              
+            </tbody>
+          </table>
+        </div>
+        
+      
+        
+        <p style="font-weight:600; margin: 10px 0 4px;">Outdoor Furniture (1)</p>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr>
+              
+              <th>Received Date</th>
+              
+              <th>Date Received</th>
+              
+              <th>Ref No</th>
+              
+              <th>Applicant</th>
+              
+              <th>No Of Tables Chairs Barriers</th>
+              
+              <th>No Of Tables Chairs</th>
+              
+              <th>File Number</th>
+              
+              <th>Requested Period Of</th>
+              
+              <th>Application Status</th>
+              
+              <th>Application</th>
+              
+            </tr></thead>
+            <tbody>
+              
+              <tr>
+                
+                <td>26/11/2025</td>
+                
+                <td></td>
+                
+                <td></td>
+                
+                <td></td>
+                
+                <td>2 Tables, 4 Chairs</td>
+                
+                <td></td>
+                
+                <td>26/11/2025 – 30/09/2026</td>
+                
+                <td></td>
+                
+                <td>PENDING</td>
+                
+                <td></td>
+                
+              </tr>
+              
+            </tbody>
+          </table>
+        </div>
+        
+      
+        
+      
+      
+
+    </div><!-- /week -->
+    
+    <div id="week-5">
+      <div class="week-header">📅 Week: 01 Dec 2025 to 05 Dec 2025</div>
+
+      <!-- Stat cards -->
+      <div class="stats-grid">
+        <div class="stat-card stat-received">
+          <div class="num">0</div>
+          <div class="lbl">Received</div>
+        </div>
+        <div class="stat-card stat-granted">
+          <div class="num">0</div>
+          <div class="lbl">Granted</div>
+        </div>
+        <div class="stat-card stat-refused">
+          <div class="num">0</div>
+          <div class="lbl">Refused</div>
+        </div>
+        <div class="stat-card stat-invalid">
+          <div class="num">0</div>
+          <div class="lbl">Invalid</div>
+        </div>
+        <div class="stat-card stat-rate">
+          <div class="num">0.0%</div>
+          <div class="lbl">Approval Rate</div>
+        </div>
+        <div class="stat-card stat-eis">
+          <div class="num">0</div>
+          <div class="lbl">EIS Required</div>
+        </div>
+        <div class="stat-card stat-prot">
+          <div class="num">0</div>
+          <div class="lbl">Protected Structures</div>
+        </div>
+      </div>
+
+      <!-- Received -->
+      
+
+      <!-- Granted -->
+      
+
+      <!-- Refused -->
+      
+
+      <!-- Further Information -->
+      
+      <div class="section-title">Further Information</div>
+      
+      <p style="font-weight:600; margin-bottom:6px;">Received (2)</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>File No.</th><th>Applicant</th><th>Description</th><th>Date</th></tr></thead>
+          <tbody>
+            
+            <tr>
+              <td><strong>25/60259</strong></td>
+              <td>Galway Leisure Investment Limited</td>
+              <td></td>
+              <td></td>
+            </tr>
+            
+            <tr>
+              <td><strong>25/60152</strong></td>
+              <td>Bus Éireann</td>
+              <td></td>
+              <td></td>
+            </tr>
+            
+          </tbody>
+        </table>
+      </div>
+      
+      
+      
+
+      <!-- Special Licences -->
+      
+      <div class="section-title">Special Licences &amp; Notices</div>
+      
+        
+      
+        
+        <p style="font-weight:600; margin: 10px 0 4px;">Scaffolding Licences (1)</p>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr>
+              
+              <th>Received Date</th>
+              
+              <th>Date Received</th>
+              
+              <th>Ref No</th>
+              
+              <th>Applicant</th>
+              
+              <th>File Number</th>
+              
+              <th>Requested Period Of</th>
+              
+              <th>Application Status</th>
+              
+            </tr></thead>
+            <tbody>
+              
+              <tr>
+                
+                <td>01/12/2025</td>
+                
+                <td></td>
+                
+                <td></td>
+                
+                <td></td>
+                
+                <td>02/12//2025 - 02/01/2026</td>
+                
+                <td></td>
+                
+                <td></td>
+                
+              </tr>
+              
+            </tbody>
+          </table>
+        </div>
+        
+      
+        
+      
+        
+      
+      
+
+    </div><!-- /week -->
+    
+    <div id="week-6">
+      <div class="week-header">📅 Week: 08 Dec 2025 to 12 Dec 2025</div>
+
+      <!-- Stat cards -->
+      <div class="stats-grid">
+        <div class="stat-card stat-received">
+          <div class="num">0</div>
+          <div class="lbl">Received</div>
+        </div>
+        <div class="stat-card stat-granted">
+          <div class="num">0</div>
+          <div class="lbl">Granted</div>
+        </div>
+        <div class="stat-card stat-refused">
+          <div class="num">0</div>
+          <div class="lbl">Refused</div>
+        </div>
+        <div class="stat-card stat-invalid">
+          <div class="num">0</div>
+          <div class="lbl">Invalid</div>
+        </div>
+        <div class="stat-card stat-rate">
+          <div class="num">0.0%</div>
+          <div class="lbl">Approval Rate</div>
+        </div>
+        <div class="stat-card stat-eis">
+          <div class="num">0</div>
+          <div class="lbl">EIS Required</div>
+        </div>
+        <div class="stat-card stat-prot">
+          <div class="num">0</div>
+          <div class="lbl">Protected Structures</div>
+        </div>
+      </div>
+
+      <!-- Received -->
+      
+
+      <!-- Granted -->
+      
+
+      <!-- Refused -->
+      
+
+      <!-- Further Information -->
+      
+      <div class="section-title">Further Information</div>
+      
+      <p style="font-weight:600; margin-bottom:6px;">Received (2)</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>File No.</th><th>Applicant</th><th>Description</th><th>Date</th></tr></thead>
+          <tbody>
+            
+            <tr>
+              <td><strong>25/60290</strong></td>
+              <td>Wallbury Limited</td>
+              <td></td>
+              <td></td>
+            </tr>
+            
+            <tr>
+              <td><strong>25/60182</strong></td>
+              <td>James Keane</td>
+              <td></td>
+              <td></td>
+            </tr>
+            
+          </tbody>
+        </table>
+      </div>
+      
+      
+      
+
+      <!-- Special Licences -->
+      
+      <div class="section-title">Special Licences &amp; Notices</div>
+      
+        
+      
+        
+        <p style="font-weight:600; margin: 10px 0 4px;">Scaffolding Licences (1)</p>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr>
+              
+              <th>Received Date</th>
+              
+              <th>Date Received</th>
+              
+              <th>Ref No</th>
+              
+              <th>Applicant</th>
+              
+              <th>File Number</th>
+              
+              <th>Requested Period Of</th>
+              
+              <th>Application Status</th>
+              
+            </tr></thead>
+            <tbody>
+              
+              <tr>
+                
+                <td>12/12/2025</td>
+                
+                <td></td>
+                
+                <td></td>
+                
+                <td></td>
+                
+                <td>Dec-25 Jun-27</td>
+                
+                <td></td>
+                
+                <td></td>
+                
+              </tr>
+              
+            </tbody>
+          </table>
+        </div>
+        
+      
+        
+      
+        
+      
+      
+
+    </div><!-- /week -->
+    
+    <div id="week-7">
+      <div class="week-header">📅 Week: 15 Dec 2025 to 19 Dec 2025</div>
+
+      <!-- Stat cards -->
+      <div class="stats-grid">
+        <div class="stat-card stat-received">
+          <div class="num">1</div>
+          <div class="lbl">Received</div>
+        </div>
+        <div class="stat-card stat-granted">
+          <div class="num">0</div>
+          <div class="lbl">Granted</div>
+        </div>
+        <div class="stat-card stat-refused">
+          <div class="num">0</div>
+          <div class="lbl">Refused</div>
+        </div>
+        <div class="stat-card stat-invalid">
+          <div class="num">0</div>
+          <div class="lbl">Invalid</div>
+        </div>
+        <div class="stat-card stat-rate">
+          <div class="num">0.0%</div>
+          <div class="lbl">Approval Rate</div>
+        </div>
+        <div class="stat-card stat-eis">
+          <div class="num">0</div>
+          <div class="lbl">EIS Required</div>
+        </div>
+        <div class="stat-card stat-prot">
+          <div class="num">0</div>
+          <div class="lbl">Protected Structures</div>
+        </div>
+      </div>
+
+      <!-- Received -->
+      
+      <div class="section-title">Applications Received (1)</div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr>
+            <th>File No.</th><th>Applicant</th><th>Type</th>
+            <th>Date Received</th><th>Description &amp; Location</th>
+            <th>EIS</th><th>Prot. Struct.</th>
+          </tr></thead>
+          <tbody>
+            
+            <tr>
+              <td><strong>25/60389</strong></td>
+              <td>Oldside Enterprise Ltd.</td>
+              <td>P</td>
+              <td>19/12/2025</td>
+              <td>Permission for development which consists of:</td>
+              <td></td>
+              <td>N</td>
+            </tr>
+            
+          </tbody>
+        </table>
+      </div>
+      
+
+      <!-- Granted -->
+      
+
+      <!-- Refused -->
+      
+
+      <!-- Further Information -->
+      
+      <div class="section-title">Further Information</div>
+      
+      <p style="font-weight:600; margin-bottom:6px;">Received (2)</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>File No.</th><th>Applicant</th><th>Description</th><th>Date</th></tr></thead>
+          <tbody>
+            
+            <tr>
+              <td><strong>25/60317</strong></td>
+              <td>Patrick Rosa Hennelly</td>
+              <td></td>
+              <td></td>
+            </tr>
+            
+            <tr>
+              <td><strong>25/60259</strong></td>
+              <td>Galway Leisure Investment Limited</td>
+              <td></td>
+              <td></td>
+            </tr>
+            
+          </tbody>
+        </table>
+      </div>
+      
+      
+      
+
+      <!-- Special Licences -->
+      
+      <div class="section-title">Special Licences &amp; Notices</div>
+      
+        
+        <p style="font-weight:600; margin: 10px 0 4px;">Telecommunications (1)</p>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr>
+              
+              <th>Received Date</th>
+              
+              <th>Ref No</th>
+              
+              <th>Applicant</th>
+              
+              <th>File Number</th>
+              
+              <th>Duration Of</th>
+              
+              <th>Application Status</th>
+              
+            </tr></thead>
+            <tbody>
+              
+              <tr>
+                
+                <td></td>
+                
+                <td></td>
+                
+                <td></td>
+                
+                <td>10 Years</td>
+                
+                <td></td>
+                
+                <td></td>
+                
+              </tr>
+              
+            </tbody>
+          </table>
+        </div>
+        
+      
+        
+      
+        
+      
+        
+      
+      
+
+    </div><!-- /week -->
+    
+    <div id="week-8">
+      <div class="week-header">📅 Week: 22 Dec 2025 to 26 Dec 2025</div>
+
+      <!-- Stat cards -->
+      <div class="stats-grid">
+        <div class="stat-card stat-received">
+          <div class="num">0</div>
+          <div class="lbl">Received</div>
+        </div>
+        <div class="stat-card stat-granted">
+          <div class="num">0</div>
+          <div class="lbl">Granted</div>
+        </div>
+        <div class="stat-card stat-refused">
+          <div class="num">0</div>
+          <div class="lbl">Refused</div>
+        </div>
+        <div class="stat-card stat-invalid">
+          <div class="num">0</div>
+          <div class="lbl">Invalid</div>
+        </div>
+        <div class="stat-card stat-rate">
+          <div class="num">0.0%</div>
+          <div class="lbl">Approval Rate</div>
+        </div>
+        <div class="stat-card stat-eis">
+          <div class="num">0</div>
+          <div class="lbl">EIS Required</div>
+        </div>
+        <div class="stat-card stat-prot">
+          <div class="num">0</div>
+          <div class="lbl">Protected Structures</div>
+        </div>
+      </div>
+
+      <!-- Received -->
+      
+
+      <!-- Granted -->
+      
+
+      <!-- Refused -->
+      
+
+      <!-- Further Information -->
+      
+      <div class="section-title">Further Information</div>
+      
+      <p style="font-weight:600; margin-bottom:6px;">Received (1)</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>File No.</th><th>Applicant</th><th>Description</th><th>Date</th></tr></thead>
+          <tbody>
+            
+            <tr>
+              <td><strong>25/60216</strong></td>
+              <td>Glen &amp; Maureen Ward &amp; McDonagh</td>
+              <td></td>
+              <td></td>
+            </tr>
+            
+          </tbody>
+        </table>
+      </div>
+      
+      
+      
+
+      <!-- Special Licences -->
+      
+
+    </div><!-- /week -->
+    
+    <div id="week-9">
+      <div class="week-header">📅 Week: 29 Dec 2025 to 02 Jan 2026</div>
+
+      <!-- Stat cards -->
+      <div class="stats-grid">
+        <div class="stat-card stat-received">
+          <div class="num">0</div>
+          <div class="lbl">Received</div>
+        </div>
+        <div class="stat-card stat-granted">
+          <div class="num">0</div>
+          <div class="lbl">Granted</div>
+        </div>
+        <div class="stat-card stat-refused">
+          <div class="num">0</div>
+          <div class="lbl">Refused</div>
+        </div>
+        <div class="stat-card stat-invalid">
+          <div class="num">0</div>
+          <div class="lbl">Invalid</div>
+        </div>
+        <div class="stat-card stat-rate">
+          <div class="num">0.0%</div>
+          <div class="lbl">Approval Rate</div>
+        </div>
+        <div class="stat-card stat-eis">
+          <div class="num">0</div>
+          <div class="lbl">EIS Required</div>
+        </div>
+        <div class="stat-card stat-prot">
+          <div class="num">0</div>
+          <div class="lbl">Protected Structures</div>
+        </div>
+      </div>
+
+      <!-- Received -->
+      
+
+      <!-- Granted -->
+      
+
+      <!-- Refused -->
+      
+
+      <!-- Further Information -->
+      
+
+      <!-- Special Licences -->
+      
+
+    </div><!-- /week -->
+    
+    <div id="week-10">
+      <div class="week-header">📅 Week: 05 Jan 2026 to 09 Jan 2026</div>
+
+      <!-- Stat cards -->
+      <div class="stats-grid">
+        <div class="stat-card stat-received">
+          <div class="num">0</div>
+          <div class="lbl">Received</div>
+        </div>
+        <div class="stat-card stat-granted">
+          <div class="num">0</div>
+          <div class="lbl">Granted</div>
+        </div>
+        <div class="stat-card stat-refused">
+          <div class="num">0</div>
+          <div class="lbl">Refused</div>
+        </div>
+        <div class="stat-card stat-invalid">
+          <div class="num">0</div>
+          <div class="lbl">Invalid</div>
+        </div>
+        <div class="stat-card stat-rate">
+          <div class="num">0.0%</div>
+          <div class="lbl">Approval Rate</div>
+        </div>
+        <div class="stat-card stat-eis">
+          <div class="num">0</div>
+          <div class="lbl">EIS Required</div>
+        </div>
+        <div class="stat-card stat-prot">
+          <div class="num">0</div>
+          <div class="lbl">Protected Structures</div>
+        </div>
+      </div>
+
+      <!-- Received -->
+      
+
+      <!-- Granted -->
+      
+
+      <!-- Refused -->
+      
+
+      <!-- Further Information -->
+      
+      <div class="section-title">Further Information</div>
+      
+      <p style="font-weight:600; margin-bottom:6px;">Received (2)</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>File No.</th><th>Applicant</th><th>Description</th><th>Date</th></tr></thead>
+          <tbody>
+            
+            <tr>
+              <td><strong>25/60132</strong></td>
+              <td>David Fahy</td>
+              <td></td>
+              <td></td>
+            </tr>
+            
+            <tr>
+              <td><strong>25/60290</strong></td>
+              <td>Wallbury Limited</td>
+              <td></td>
+              <td></td>
+            </tr>
+            
+          </tbody>
+        </table>
+      </div>
+      
+      
+      
+
+      <!-- Special Licences -->
+      
+
+    </div><!-- /week -->
+    
+    <div id="week-11">
+      <div class="week-header">📅 Week: 12 Jan 2026 to 16 Jan 2026</div>
+
+      <!-- Stat cards -->
+      <div class="stats-grid">
+        <div class="stat-card stat-received">
+          <div class="num">1</div>
+          <div class="lbl">Received</div>
+        </div>
+        <div class="stat-card stat-granted">
+          <div class="num">0</div>
+          <div class="lbl">Granted</div>
+        </div>
+        <div class="stat-card stat-refused">
+          <div class="num">0</div>
+          <div class="lbl">Refused</div>
+        </div>
+        <div class="stat-card stat-invalid">
+          <div class="num">1</div>
+          <div class="lbl">Invalid</div>
+        </div>
+        <div class="stat-card stat-rate">
+          <div class="num">0.0%</div>
+          <div class="lbl">Approval Rate</div>
+        </div>
+        <div class="stat-card stat-eis">
+          <div class="num">0</div>
+          <div class="lbl">EIS Required</div>
+        </div>
+        <div class="stat-card stat-prot">
+          <div class="num">0</div>
+          <div class="lbl">Protected Structures</div>
+        </div>
+      </div>
+
+      <!-- Received -->
+      
+      <div class="section-title">Applications Received (1)</div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr>
+            <th>File No.</th><th>Applicant</th><th>Type</th>
+            <th>Date Received</th><th>Description &amp; Location</th>
+            <th>EIS</th><th>Prot. Struct.</th>
+          </tr></thead>
+          <tbody>
+            
+            <tr>
+              <td><strong>26/60006</strong></td>
+              <td>Maurice Gordon</td>
+              <td>P</td>
+              <td>15/01/2026</td>
+              <td>Currach and small boat workshop, 160m2 Aughrismór Cleggan Co.Galway H71TV76</td>
+              <td></td>
+              <td>N</td>
+            </tr>
+            
+          </tbody>
+        </table>
+      </div>
+      
+
+      <!-- Granted -->
+      
+
+      <!-- Refused -->
+      
+
+      <!-- Further Information -->
+      
+      <div class="section-title">Further Information</div>
+      
+      <p style="font-weight:600; margin-bottom:6px;">Received (3)</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>File No.</th><th>Applicant</th><th>Description</th><th>Date</th></tr></thead>
+          <tbody>
+            
+            <tr>
+              <td><strong>25/60267</strong></td>
+              <td>Martha and Jonathan Duane</td>
+              <td></td>
+              <td></td>
+            </tr>
+            
+            <tr>
+              <td><strong>25/60216</strong></td>
+              <td>Glen &amp; Maureen Ward &amp; McDonagh</td>
+              <td></td>
+              <td></td>
+            </tr>
+            
+            <tr>
+              <td><strong>25/60306</strong></td>
+              <td>Zara Kenny</td>
+              <td></td>
+              <td></td>
+            </tr>
+            
+          </tbody>
+        </table>
+      </div>
+      
+      
+      
+
+      <!-- Special Licences -->
+      
+      <div class="section-title">Special Licences &amp; Notices</div>
+      
+        
+      
+        
+        <p style="font-weight:600; margin: 10px 0 4px;">Scaffolding Licences (1)</p>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr>
+              
+              <th>Received Date</th>
+              
+              <th>Date Received</th>
+              
+              <th>Ref No</th>
+              
+              <th>Applicant</th>
+              
+              <th>File Number</th>
+              
+              <th>Requested Period Of</th>
+              
+              <th>Application Status</th>
+              
+            </tr></thead>
+            <tbody>
+              
+              <tr>
+                
+                <td>15/01/2026</td>
+                
+                <td></td>
+                
+                <td></td>
+                
+                <td></td>
+                
+                <td>2/02/2026 – 2/03/2026</td>
+                
+                <td></td>
+                
+                <td></td>
+                
+              </tr>
+              
+            </tbody>
+          </table>
+        </div>
+        
+      
+        
+      
+        
+      
+      
+
+    </div><!-- /week -->
+    
+    <div id="week-12">
+      <div class="week-header">📅 Week: 19 Jan 2026 to 23 Jan 2026</div>
+
+      <!-- Stat cards -->
+      <div class="stats-grid">
+        <div class="stat-card stat-received">
+          <div class="num">0</div>
+          <div class="lbl">Received</div>
+        </div>
+        <div class="stat-card stat-granted">
+          <div class="num">0</div>
+          <div class="lbl">Granted</div>
+        </div>
+        <div class="stat-card stat-refused">
+          <div class="num">0</div>
+          <div class="lbl">Refused</div>
+        </div>
+        <div class="stat-card stat-invalid">
+          <div class="num">0</div>
+          <div class="lbl">Invalid</div>
+        </div>
+        <div class="stat-card stat-rate">
+          <div class="num">0.0%</div>
+          <div class="lbl">Approval Rate</div>
+        </div>
+        <div class="stat-card stat-eis">
+          <div class="num">0</div>
+          <div class="lbl">EIS Required</div>
+        </div>
+        <div class="stat-card stat-prot">
+          <div class="num">0</div>
+          <div class="lbl">Protected Structures</div>
+        </div>
+      </div>
+
+      <!-- Received -->
+      
+
+      <!-- Granted -->
+      
+
+      <!-- Refused -->
+      
+
+      <!-- Further Information -->
+      
+      <div class="section-title">Further Information</div>
+      
+      <p style="font-weight:600; margin-bottom:6px;">Received (2)</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>File No.</th><th>Applicant</th><th>Description</th><th>Date</th></tr></thead>
+          <tbody>
+            
+            <tr>
+              <td><strong>25/60034</strong></td>
+              <td>Highcross Developments Limited</td>
+              <td></td>
+              <td></td>
+            </tr>
+            
+            <tr>
+              <td><strong>25/60168</strong></td>
+              <td>The Select Vestry of St Nicholas Parish</td>
+              <td></td>
+              <td></td>
+            </tr>
+            
+          </tbody>
+        </table>
+      </div>
+      
+      
+      
+
+      <!-- Special Licences -->
+      
+      <div class="section-title">Special Licences &amp; Notices</div>
+      
+        
+      
+        
+        <p style="font-weight:600; margin: 10px 0 4px;">Scaffolding Licences (1)</p>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr>
+              
+              <th>Received Date</th>
+              
+              <th>Date Received</th>
+              
+              <th>Ref No</th>
+              
+              <th>Applicant</th>
+              
+              <th>File Number</th>
+              
+              <th>Requested Period Of</th>
+              
+              <th>Application Status</th>
+              
+            </tr></thead>
+            <tbody>
+              
+              <tr>
+                
+                <td>23/01/2026</td>
+                
+                <td></td>
+                
+                <td></td>
+                
+                <td></td>
+                
+                <td>09/02/2026 - 09/03/2026</td>
+                
+                <td></td>
+                
+                <td></td>
+                
+              </tr>
+              
+            </tbody>
+          </table>
+        </div>
+        
+      
+        
+        <p style="font-weight:600; margin: 10px 0 4px;">Outdoor Furniture (1)</p>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr>
+              
+              <th>Received Date</th>
+              
+              <th>Date Received</th>
+              
+              <th>Ref No</th>
+              
+              <th>Applicant</th>
+              
+              <th>No Of Tables Chairs Barriers</th>
+              
+              <th>No Of Tables Chairs</th>
+              
+              <th>File Number</th>
+              
+              <th>Requested Period Of</th>
+              
+              <th>Application Status</th>
+              
+              <th>Application</th>
+              
+            </tr></thead>
+            <tbody>
+              
+              <tr>
+                
+                <td>21/01/2026</td>
+                
+                <td></td>
+                
+                <td></td>
+                
+                <td></td>
+                
+                <td>3 Tables, 12 Chairs, 5 sails,5 posts, Sandwich Menu Board</td>
+                
+                <td></td>
+                
+                <td>22/01/2026 - 21/01/2027</td>
+                
+                <td></td>
+                
+                <td>PENDING</td>
+                
+                <td></td>
+                
+              </tr>
+              
+            </tbody>
+          </table>
+        </div>
+        
+      
+        
+      
+      
+
+    </div><!-- /week -->
+    
+    <div id="week-13">
+      <div class="week-header">📅 Week: 26 Jan 2026 to 30 Jan 2026</div>
+
+      <!-- Stat cards -->
+      <div class="stats-grid">
+        <div class="stat-card stat-received">
+          <div class="num">1</div>
+          <div class="lbl">Received</div>
+        </div>
+        <div class="stat-card stat-granted">
+          <div class="num">0</div>
+          <div class="lbl">Granted</div>
+        </div>
+        <div class="stat-card stat-refused">
+          <div class="num">0</div>
+          <div class="lbl">Refused</div>
+        </div>
+        <div class="stat-card stat-invalid">
+          <div class="num">1</div>
+          <div class="lbl">Invalid</div>
+        </div>
+        <div class="stat-card stat-rate">
+          <div class="num">0.0%</div>
+          <div class="lbl">Approval Rate</div>
+        </div>
+        <div class="stat-card stat-eis">
+          <div class="num">0</div>
+          <div class="lbl">EIS Required</div>
+        </div>
+        <div class="stat-card stat-prot">
+          <div class="num">0</div>
+          <div class="lbl">Protected Structures</div>
+        </div>
+      </div>
+
+      <!-- Received -->
+      
+      <div class="section-title">Applications Received (1)</div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr>
+            <th>File No.</th><th>Applicant</th><th>Type</th>
+            <th>Date Received</th><th>Description &amp; Location</th>
+            <th>EIS</th><th>Prot. Struct.</th>
+          </tr></thead>
+          <tbody>
+            
+            <tr>
+              <td><strong>26/60017</strong></td>
+              <td>Emer Kelly</td>
+              <td>P</td>
+              <td>28/01/2026</td>
+              <td>A new single family dwelling of 12.06m height. 7 seamount Threadneedle Road Salthill H91 AK85</td>
+              <td></td>
+              <td>N</td>
+            </tr>
+            
+          </tbody>
+        </table>
+      </div>
+      
+
+      <!-- Granted -->
+      
+
+      <!-- Refused -->
+      
+
+      <!-- Further Information -->
+      
+      <div class="section-title">Further Information</div>
+      
+      <p style="font-weight:600; margin-bottom:6px;">Received (3)</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>File No.</th><th>Applicant</th><th>Description</th><th>Date</th></tr></thead>
+          <tbody>
+            
+            <tr>
+              <td><strong>25/60275</strong></td>
+              <td>Noelle and Des Hogan Chambers</td>
+              <td></td>
+              <td></td>
+            </tr>
+            
+            <tr>
+              <td><strong>25/60183</strong></td>
+              <td>Kristine Commons Derek Weir</td>
+              <td></td>
+              <td></td>
+            </tr>
+            
+            <tr>
+              <td><strong>25/60341</strong></td>
+              <td>Rowan Hynes</td>
+              <td></td>
+              <td></td>
+            </tr>
+            
+          </tbody>
+        </table>
+      </div>
+      
+      
+      
+
+      <!-- Special Licences -->
+      
+
+    </div><!-- /week -->
+    
+    <div id="week-14">
+      <div class="week-header">📅 Week: 02 Feb 2026 to 06 Feb 2026</div>
+
+      <!-- Stat cards -->
+      <div class="stats-grid">
+        <div class="stat-card stat-received">
+          <div class="num">0</div>
+          <div class="lbl">Received</div>
+        </div>
+        <div class="stat-card stat-granted">
+          <div class="num">0</div>
+          <div class="lbl">Granted</div>
+        </div>
+        <div class="stat-card stat-refused">
+          <div class="num">0</div>
+          <div class="lbl">Refused</div>
+        </div>
+        <div class="stat-card stat-invalid">
+          <div class="num">0</div>
+          <div class="lbl">Invalid</div>
+        </div>
+        <div class="stat-card stat-rate">
+          <div class="num">0.0%</div>
+          <div class="lbl">Approval Rate</div>
+        </div>
+        <div class="stat-card stat-eis">
+          <div class="num">0</div>
+          <div class="lbl">EIS Required</div>
+        </div>
+        <div class="stat-card stat-prot">
+          <div class="num">0</div>
+          <div class="lbl">Protected Structures</div>
+        </div>
+      </div>
+
+      <!-- Received -->
+      
+
+      <!-- Granted -->
+      
+
+      <!-- Refused -->
+      
+
+      <!-- Further Information -->
+      
+      <div class="section-title">Further Information</div>
+      
+      <p style="font-weight:600; margin-bottom:6px;">Received (1)</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>File No.</th><th>Applicant</th><th>Description</th><th>Date</th></tr></thead>
+          <tbody>
+            
+            <tr>
+              <td><strong>25/60320</strong></td>
+              <td>Kingston Stables Ltd</td>
+              <td></td>
+              <td></td>
+            </tr>
+            
+          </tbody>
+        </table>
+      </div>
+      
+      
+      
+
+      <!-- Special Licences -->
+      
+      <div class="section-title">Special Licences &amp; Notices</div>
+      
+        
+      
+        
+        <p style="font-weight:600; margin: 10px 0 4px;">Scaffolding Licences (1)</p>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr>
+              
+              <th>Received Date</th>
+              
+              <th>Date Received</th>
+              
+              <th>Ref No</th>
+              
+              <th>Applicant</th>
+              
+              <th>File Number</th>
+              
+              <th>Requested Period Of</th>
+              
+              <th>Application Status</th>
+              
+            </tr></thead>
+            <tbody>
+              
+              <tr>
+                
+                <td>03/02/2026</td>
+                
+                <td></td>
+                
+                <td></td>
+                
+                <td></td>
+                
+                <td>09/02/2026 - 09/03/2026</td>
+                
+                <td></td>
+                
+                <td></td>
+                
+              </tr>
+              
+            </tbody>
+          </table>
+        </div>
+        
+      
+        
+      
+        
+      
+      
+
+    </div><!-- /week -->
+    
+    <div id="week-15">
+      <div class="week-header">📅 Week: 09 Feb 2026 to 13 Feb 2026</div>
+
+      <!-- Stat cards -->
+      <div class="stats-grid">
+        <div class="stat-card stat-received">
+          <div class="num">0</div>
+          <div class="lbl">Received</div>
+        </div>
+        <div class="stat-card stat-granted">
+          <div class="num">0</div>
+          <div class="lbl">Granted</div>
+        </div>
+        <div class="stat-card stat-refused">
+          <div class="num">0</div>
+          <div class="lbl">Refused</div>
+        </div>
+        <div class="stat-card stat-invalid">
+          <div class="num">0</div>
+          <div class="lbl">Invalid</div>
+        </div>
+        <div class="stat-card stat-rate">
+          <div class="num">0.0%</div>
+          <div class="lbl">Approval Rate</div>
+        </div>
+        <div class="stat-card stat-eis">
+          <div class="num">0</div>
+          <div class="lbl">EIS Required</div>
+        </div>
+        <div class="stat-card stat-prot">
+          <div class="num">0</div>
+          <div class="lbl">Protected Structures</div>
+        </div>
+      </div>
+
+      <!-- Received -->
+      
+
+      <!-- Granted -->
+      
+
+      <!-- Refused -->
+      
+
+      <!-- Further Information -->
+      
+      <div class="section-title">Further Information</div>
+      
+      <p style="font-weight:600; margin-bottom:6px;">Received (1)</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>File No.</th><th>Applicant</th><th>Description</th><th>Date</th></tr></thead>
+          <tbody>
+            
+            <tr>
+              <td><strong>25/60337</strong></td>
+              <td>Domhnall &amp; Catherine Walsh</td>
+              <td></td>
+              <td></td>
+            </tr>
+            
+          </tbody>
+        </table>
+      </div>
+      
+      
+      
+
+      <!-- Special Licences -->
+      
+      <div class="section-title">Special Licences &amp; Notices</div>
+      
+        
+      
+        
+        <p style="font-weight:600; margin: 10px 0 4px;">Scaffolding Licences (1)</p>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr>
+              
+              <th>Received Date</th>
+              
+              <th>Date Received</th>
+              
+              <th>Ref No</th>
+              
+              <th>Applicant</th>
+              
+              <th>File Number</th>
+              
+              <th>Requested Period Of</th>
+              
+              <th>Application Status</th>
+              
+            </tr></thead>
+            <tbody>
+              
+              <tr>
+                
+                <td>13/02/2026</td>
+                
+                <td></td>
+                
+                <td></td>
+                
+                <td></td>
+                
+                <td>16/02/2026 to 01/05/2026</td>
+                
+                <td></td>
+                
+                <td></td>
+                
+              </tr>
+              
+            </tbody>
+          </table>
+        </div>
+        
+      
+        
+      
+        
+      
+      
+
+    </div><!-- /week -->
+    
+    <div id="week-16">
+      <div class="week-header">📅 Week: 16 Feb 2026 to 20 Feb 2026</div>
+
+      <!-- Stat cards -->
+      <div class="stats-grid">
+        <div class="stat-card stat-received">
+          <div class="num">0</div>
+          <div class="lbl">Received</div>
+        </div>
+        <div class="stat-card stat-granted">
+          <div class="num">0</div>
+          <div class="lbl">Granted</div>
+        </div>
+        <div class="stat-card stat-refused">
+          <div class="num">0</div>
+          <div class="lbl">Refused</div>
+        </div>
+        <div class="stat-card stat-invalid">
+          <div class="num">0</div>
+          <div class="lbl">Invalid</div>
+        </div>
+        <div class="stat-card stat-rate">
+          <div class="num">0.0%</div>
+          <div class="lbl">Approval Rate</div>
+        </div>
+        <div class="stat-card stat-eis">
+          <div class="num">0</div>
+          <div class="lbl">EIS Required</div>
+        </div>
+        <div class="stat-card stat-prot">
+          <div class="num">0</div>
+          <div class="lbl">Protected Structures</div>
+        </div>
+      </div>
+
+      <!-- Received -->
+      
+
+      <!-- Granted -->
+      
+
+      <!-- Refused -->
+      
+
+      <!-- Further Information -->
+      
+      <div class="section-title">Further Information</div>
+      
+      <p style="font-weight:600; margin-bottom:6px;">Received (1)</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>File No.</th><th>Applicant</th><th>Description</th><th>Date</th></tr></thead>
+          <tbody>
+            
+            <tr>
+              <td><strong>25/60183</strong></td>
+              <td>Kristine Commons Derek Weir</td>
+              <td></td>
+              <td></td>
+            </tr>
+            
+          </tbody>
+        </table>
+      </div>
+      
+      
+      
+
+      <!-- Special Licences -->
+      
+
+    </div><!-- /week -->
+    
+    <div id="week-17">
+      <div class="week-header">📅 Week: 23 Feb 2026 to 27 Feb 2026</div>
+
+      <!-- Stat cards -->
+      <div class="stats-grid">
+        <div class="stat-card stat-received">
+          <div class="num">0</div>
+          <div class="lbl">Received</div>
+        </div>
+        <div class="stat-card stat-granted">
+          <div class="num">0</div>
+          <div class="lbl">Granted</div>
+        </div>
+        <div class="stat-card stat-refused">
+          <div class="num">0</div>
+          <div class="lbl">Refused</div>
+        </div>
+        <div class="stat-card stat-invalid">
+          <div class="num">0</div>
+          <div class="lbl">Invalid</div>
+        </div>
+        <div class="stat-card stat-rate">
+          <div class="num">0.0%</div>
+          <div class="lbl">Approval Rate</div>
+        </div>
+        <div class="stat-card stat-eis">
+          <div class="num">0</div>
+          <div class="lbl">EIS Required</div>
+        </div>
+        <div class="stat-card stat-prot">
+          <div class="num">0</div>
+          <div class="lbl">Protected Structures</div>
+        </div>
+      </div>
+
+      <!-- Received -->
+      
+
+      <!-- Granted -->
+      
+
+      <!-- Refused -->
+      
+
+      <!-- Further Information -->
+      
+      <div class="section-title">Further Information</div>
+      
+      <p style="font-weight:600; margin-bottom:6px;">Received (4)</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>File No.</th><th>Applicant</th><th>Description</th><th>Date</th></tr></thead>
+          <tbody>
+            
+            <tr>
+              <td><strong>25/60290</strong></td>
+              <td>Wallbury Limited</td>
+              <td></td>
+              <td></td>
+            </tr>
+            
+            <tr>
+              <td><strong>25/60352</strong></td>
+              <td>Crown Square Developments Ltd.</td>
+              <td></td>
+              <td></td>
+            </tr>
+            
+            <tr>
+              <td><strong>25/60283</strong></td>
+              <td>Queen Street Investments Ltd</td>
+              <td></td>
+              <td></td>
+            </tr>
+            
+            <tr>
+              <td><strong>25/60337</strong></td>
+              <td>Domhnall &amp; Catherine Walsh</td>
+              <td></td>
+              <td></td>
+            </tr>
+            
+          </tbody>
+        </table>
+      </div>
+      
+      
+      
+
+      <!-- Special Licences -->
+      
+
+    </div><!-- /week -->
+    
+
+  </div><!-- /card -->
+
+  <!-- ══ FOOTER ══════════════════════════════════════════════════════════════ -->
+  <div class="footer">
+    Data source: <a href="https://www.galwaycity.ie/planning-permission/weekly-planning-lists"
+      target="_blank">Galway City Council – Weekly Planning Lists</a> &nbsp;|&nbsp;
+    Report generated: 07 Mar 2026 22:16 &nbsp;|&nbsp;
+    Prepared by Duffy Group
+  </div>
+
+</div><!-- /wrapper -->
+</body>
+</html>
